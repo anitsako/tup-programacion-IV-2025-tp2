@@ -1,0 +1,39 @@
+@base = http://localhost:3001
+
+### Health
+GET {{base}}/health
+
+### Health DB
+GET {{base}}/health/db
+
+### Crear rectangulo (base y altura obligatorios)
+POST {{base}}/rectangulos
+Content-Type: application/json
+
+{
+  "base": 10.5,
+  "altura": 4
+}
+
+### Listar todos
+GET {{base}}/rectangulos
+
+### Listar filtrando por area >= 40
+GET {{base}}/rectangulos?minArea=40
+
+### Listar paginado y ordenado por superficie DESC
+GET {{base}}/rectangulos?limit=10&offset=0&sortBy=superficie&order=desc
+
+### Obtener por id
+GET {{base}}/rectangulos/1
+
+### Actualizar (recalcula perimetro/superficie)
+PUT {{base}}/rectangulos/1
+Content-Type: application/json
+
+{
+  "altura": 7.25
+}
+
+### Eliminar
+DELETE {{base}}/rectangulos/1
