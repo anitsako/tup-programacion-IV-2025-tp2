@@ -1,0 +1,31 @@
+@base = http://localhost:3003
+
+### Health
+GET {{base}}/health
+GET {{base}}/health/db
+
+### Crear materia
+POST {{base}}/materias
+Content-Type: application/json
+
+{
+  "nombre": "Bases de Datos"
+}
+
+### Listar materias
+GET {{base}}/materias
+
+### Crear alumno
+POST {{base}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Carlos Lopez",
+  "materia_id": 1,
+  "nota1": 8,
+  "nota2": 7.5,
+  "nota3": 9
+}
+
+### Listar alumnos (con nombre de materia)
+GET {{base}}/alumnos
